@@ -16,7 +16,7 @@ We are now ready to actually compile
 
 `$ make`
 
-In a file listing (ls) you should now have a file called sst, our binary.
+In a file listing (ls) you should now have a file called sst, the executable binary.
 
 `$ Exit`          to leave the toolbox. 
 
