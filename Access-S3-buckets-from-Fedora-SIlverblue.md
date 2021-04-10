@@ -29,7 +29,7 @@ Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fe
 
     for example
     
-    `s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs`
+          s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs
 
 - Make things a bit faster
 
@@ -47,16 +47,16 @@ There are some helpful suggestions for options on the [IBM Cloud Storage S3 page
 
 - Final command(s) look something like
 
-`	    s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs \`
-	    `-o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \`
-	    `-o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \`
-	    `-o url=https://s3.amazonaws.com`
+	        s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs \
+	        -o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \
+	        -o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \
+	        -o url=https://s3.amazonaws.com
 
 You can enter access multiple buckets at the same time by entering different versions of this commands. The commands can be scripted into a bash script, which in turn can be added to a .desktop file for us as a startup application.
 
 - If you have problems first try entering the s3fs command manually to see what happens. There is also a debug option:
 
-`s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs -o dbglevel=info -f -o curldbg`
+            s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs -o dbglevel=info -f -o curldbg
 
 
 If you need more information : https://github.com/s3fs-fuse/s3fs-fuse
