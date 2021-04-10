@@ -1,8 +1,7 @@
-Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fedora Silverblue computer. 
+Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fedora Silverblue computer. You will need an AWS account and of course an S3 bucket.
 
 
-- Credentials: You will need an AWS account. Also a [AWS IAM](https://aws.amazon.com/iam/) managed userid dedicated to your computer is a good idea, just in case the machine is lost/stolen, etc. The AWS userid will need full S3 access, but nothing else. Keep a copy of the Access Key ID and Secret Access Key, as well as the S3 bucket(s) name and endpoint (location).
-
+- Credentials:  An [AWS IAM](https://aws.amazon.com/iam/) managed userid dedicated to your computer is a good idea, just in case the machine is lost/stolen, etc. The AWS IAM userid will need full S3 access, but nothing else. Keep a copy of the Access Key ID and Secret Access Key.
 - Install: 
 
   `rpm-ostree install s3fs-fuse`
@@ -16,14 +15,14 @@ Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fe
 
     it should look something like
 
-   `echo 133336JY12312345:dfsdfsd4randomestuffwPaWdfasdasdasda4 > ${HOME}/.passwd-s3fs`
+   `echo 13randomstuff45:dfsmorerandomestuff123456789012345 > ${HOME}/.passwd-s3fs`
 
 
 - set owner-only permissions for the file:
    
    `chmod 600 ${HOME}/.passwd-s3fs`
 
-- To run the command the format is 
+- To run the command the format is: 
 
    `s3fs bucket_name /path/to/mountpoint -o passwd_file=${HOME}/.passwd-s3fs`
 
@@ -31,9 +30,10 @@ Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fe
     
           s3fs bucket_name /var/home/your_user_id/bucket_name -o passwd_file=${HOME}/.passwd-s3fs
 
-- Make things a bit faster
+- Make things a bit faster:
 
-There are some helpful suggestions for options on the [IBM Cloud Storage S3 page](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-s3fs) page that can help speed thing up a bit
+There are some helpful suggestions for options on the [IBM Cloud Storage S3 page](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-s3fs) page that can help speed thing up a bita
+
 ```
         use_cache=~/.s3fs_cache
         max_background=1000	
@@ -49,15 +49,18 @@ There are some helpful suggestions for options on the [IBM Cloud Storage S3 page
 
 - Final command(s) look something like
 ```
-	        s3fs bucket_name /var/home/your_user_id/bucket_name -o passwd_file=${HOME}/.passwd-s3fs \
-	        -o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \
-	        -o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \
-	        -o url=https://s3.amazonaws.com
+s3fs bucket_name /var/home/your_user_id/bucket_name -o passwd_file=${HOME}/.passwd-s3fs \
+-o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \
+-o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \
+-o url=https://s3.amazonaws.com
 ```
+If things work, your buckets should start showing up in file manager at the mount points. If the buckets are large the initial sync can take a little while, so it might be worth trying a small bucket first.
 
-You can access multiple buckets at the same time by entering more than one of these commands. The command(s) can be scripted into a bash script, which can be added to a .desktop file to create a desktop application, or startup application.
+You can access multiple buckets at the same time by entering more than one of these commands. The command(s) can be scripted into a bash script, which can be added to a .desktop file to create a desktop application, or a startup application.
 
-- If you have problems first try entering the s3fs command manually to see what happens. There is also a debug option:
+- If you have problems first try entering a simple version of the s3fs command manually to see what happens. 
+
+There is also a debug option:
 
 `s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs -o dbglevel=info -f -o curldbg`
 
