@@ -37,13 +37,13 @@ There are some helpful suggestions for options on the [IBM Cloud Storage S3 page
 
             use_cache=~/.s3fs_cache
             max_background=1000	
-            max_stat_cache_size=100000`
-		`multipart_size=52`
-		`parallel_count=30`
-		`multireq_max=30`
-		`use_sse=SSE-S3`
-		`endpoint=us-west-1           (optional - your buckets AWS location)`
-		`url=https://s3.amazonaws.com         (optional - forces HTTPS)`
+            max_stat_cache_size=100000
+		multipart_size=52
+		parallel_count=30
+		multireq_max=30`
+		use_sse=SSE-S3
+		endpoint=us-west-1           (optional - your buckets AWS location)
+		url=https://s3.amazonaws.com         (optional - forces HTTPS)
 
 - Final command(s) look something like
 
