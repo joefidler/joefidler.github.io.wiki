@@ -1,7 +1,7 @@
 Uses s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fedora Silverblue computer. 
 
 
-- Credentials: You will need an AWS account. Also a [AWS IAM](https://aws.amazon.com/iam/) managed userid dedicated to your computer is a good idea, just in case the machine is lost/stolen, etc. The AWS userid will need full S3 access, but nothing else. Keep a copy the Access Key ID and Secret Access Key.
+- Credentials: You will need an AWS account. Also a [AWS IAM](https://aws.amazon.com/iam/) managed userid dedicated to your computer is a good idea, just in case the machine is lost/stolen, etc. The AWS userid will need full S3 access, but nothing else. Keep a copy the Access Key ID and Secret Access Key. 
 
 - Install: 
 
@@ -29,8 +29,34 @@ Uses s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a F
 
     for example
     
-    's3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs'
+    `s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs`
 
+- Make things a bit faster
+
+There are some helpful suggestions for options on the [IBM Cloud Storage S3 page](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-s3fs) page that can help speed thing up a bit
+
+`		use_cache=~/.s3fs_cache`
+		`max_background=1000`
+		`max_stat_cache_size=100000`
+		`multipart_size=52`
+		`parallel_count=30`
+		`multireq_max=30`
+		`use_sse=SSE-S3`
+		`endpoint=us-west-1`
+		`url=https://s3.amazonaws.com         (not required but forces HTTPS)`
+
+- Final command(s) look something like
+
+`	s3fs imaginative_S3_bucket_name /var/home/userid/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs \`
+	`-o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \`
+	`-o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \`
+	`-o url=https://s3.amazonaws.com`
+
+You can enter access multiple buckets at the same time by entering different versions of this commands. The commands can be scripted into a bash script, which in turn can be added to a .desktop file for us as a startup application.
+
+- If you have problems first try entering the s3fs command manually to see what happens. There is also a debug option:
+
+`s3fs imaginative_S3_bucket_name /var/home/userid/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs -o dbglevel=info -f -o curldbg`
 
 
 If you need more information : https://github.com/s3fs-fuse/s3fs-fuse
