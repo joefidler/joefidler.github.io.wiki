@@ -52,7 +52,7 @@ There are some helpful suggestions for options on the [IBM Cloud Storage S3 page
 	        -o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \
 	        -o url=https://s3.amazonaws.com
 
-You can enter access multiple buckets at the same time by entering different versions of this commands. The commands can be scripted into a bash script, which in turn can be added to a .desktop file for us as a startup application.
+You can enter access multiple buckets at the same time by entering different versions of this commands. The commands can be scripted into a bash script and be added to a .desktop file to create a startup application.
 
 - If you have problems first try entering the s3fs command manually to see what happens. There is also a debug option:
 
