@@ -58,7 +58,11 @@ If things work, your buckets should start showing up in file manager at the moun
 
 You can access multiple buckets at the same time by entering more than one of these commands. The command(s) can be scripted into a bash script, which can be added to a .desktop file to create a desktop application, or a startup application.
 
-- If you have problems first try entering a simple version of the s3fs command manually to see what happens. 
+Another option, which I didn't use, is to create an entry in in /etc/fstab  so the buckets will be included in your system startup:
+
+`<bucket name> <mount point> fuse.s3fs _netdev, 0 0`
+
+- If you have problems first try entering a simple version of the s3fs command manually to see what happens. S3FS-fuse runs as a daemon so when running shows up in the system-monitor process list.
 
 There is also a debug option:
 
