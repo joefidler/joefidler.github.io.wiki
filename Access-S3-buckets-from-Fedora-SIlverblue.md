@@ -1,7 +1,7 @@
 Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fedora Silverblue computer. 
 
 
-- Credentials: You will need an AWS account. Also a [AWS IAM](https://aws.amazon.com/iam/) managed userid dedicated to your computer is a good idea, just in case the machine is lost/stolen, etc. The AWS userid will need full S3 access, but nothing else. Keep a copy of the Access Key ID and Secret Access Key. 
+- Credentials: You will need an AWS account. Also a [AWS IAM](https://aws.amazon.com/iam/) managed userid dedicated to your computer is a good idea, just in case the machine is lost/stolen, etc. The AWS userid will need full S3 access, but nothing else. Keep a copy of the Access Key ID and Secret Access Key, as well as the S3 bucket(s) name and endpoint (location).
 
 - Install: 
 
@@ -42,8 +42,8 @@ There are some helpful suggestions for options on the [IBM Cloud Storage S3 page
 		`parallel_count=30`
 		`multireq_max=30`
 		`use_sse=SSE-S3`
-		`endpoint=us-west-1`
-		`url=https://s3.amazonaws.com         (not required but forces HTTPS)`
+		`endpoint=us-west-1           (optional - your buckets AWS location)`
+		`url=https://s3.amazonaws.com         (optional - forces HTTPS)`
 
 - Final command(s) look something like
 
