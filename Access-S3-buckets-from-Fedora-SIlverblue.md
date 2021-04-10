@@ -32,7 +32,7 @@ Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fe
 
 - Make things a bit faster:
 
-There are some helpful suggestions for options on the [IBM Cloud Storage S3 page](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-s3fs) page that can help speed thing up a bit a
+There are some helpful suggestions for options on the [IBM Cloud Storage S3 page](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-s3fs) page that can help speed things up.
 
 ```
         use_cache=~/.s3fs_cache
