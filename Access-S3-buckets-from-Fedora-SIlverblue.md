@@ -35,11 +35,9 @@ Use s3fs-fuse to access S3 buckets on Amazon AWS and  mount them locally on a Fe
 
 There are some helpful suggestions for options on the [IBM Cloud Storage S3 page](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-s3fs) page that can help speed thing up a bit
 
-`use_cache=~/.s3fs_cache`
-
-`max_background=1000`	
-
-`max_stat_cache_size=100000`
+            use_cache=~/.s3fs_cache
+            max_background=1000	
+            max_stat_cache_size=100000`
 		`multipart_size=52`
 		`parallel_count=30`
 		`multireq_max=30`
@@ -49,10 +47,10 @@ There are some helpful suggestions for options on the [IBM Cloud Storage S3 page
 
 - Final command(s) look something like
 
-`	s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs \`
-	`-o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \`
-	`-o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \`
-	`-o url=https://s3.amazonaws.com`
+`	    s3fs imaginative_S3_bucket_name /var/home/your_user_id/imaginative_S3_bucket_name -o passwd_file=${HOME}/.passwd-s3fs \`
+	    `-o use_cache=~/.s3fs_cache -o max_background=1000 -o max_stat_cache_size=100000 \`
+	    `-o multipart_size=52 -o parallel_count=30 -o multireq_max=30 -o use_sse=1 \`
+	    `-o url=https://s3.amazonaws.com`
 
 You can enter access multiple buckets at the same time by entering different versions of this commands. The commands can be scripted into a bash script, which in turn can be added to a .desktop file for us as a startup application.
 
