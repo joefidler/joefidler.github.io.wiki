@@ -1,7 +1,7 @@
 # Using Android tools (ADB, Fastboot) on Silverblue
 
-### Create a toolbox and install the Android package
-Create a toolbox, which we can call android, and then install the android-tools package into it
+### Create a toolbox and install the Android-tools package
+Create a toolbox, which we can call android, and then install the android-tools package into it.
 
 `toolbox create --container android  ` 
 
@@ -46,13 +46,13 @@ On the host (i.e. outside the toolbox) we need to setup the udev rules and servi
 
 `sudo systemctl restart systemd-udevd.service`
 
-Finally in the toolbox : `adb kill-server`  (opional -to reset things a bit)
+Finally in the toolbox : `adb kill-server`  (opional - to reset things a bit)
 
 ### ADB & Fastboot
 
 Plug-in a USB cable.
 
-- ADB: On the phone boot system or recovery. If connecting to the system make sure to enable USB debugging in the [developer options.](https://wiki.lineageos.org/adb_fastboot_guide.html#setting-up-adb).
+- ADB: On the phone, boot system or recovery (if you have one). If connecting to the system, make sure to enable USB debugging in the [developer options](https://wiki.lineageos.org/adb_fastboot_guide.html#setting-up-adb).
 
  On the computer: 
 
@@ -60,7 +60,7 @@ Plug-in a USB cable.
 
 `adb devices`    (try things out - make sure that you authorize ADB on your phone when it asks)
 
-- Fastboot: boot the phone's bootloader. 
+- Fastboot: Boot the phone's bootloader. 
 
 On the computer:
 
