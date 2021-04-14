@@ -1,7 +1,7 @@
 # Using Android tools (ADB, Fastboot) on Silverblue
 
 ### Create a toolbox and install the Android package
-Created a toolbox called android, and then installed the android tools into it
+Create a toolbox, which we can call android, and then install the android tools into it
 
 `toolbox create --container android  ` 
 
@@ -30,7 +30,7 @@ Created a toolbox called android, and then installed the android tools into it
  `sudo cp -v platform-tools/adb platform-tools/fastboot platform-tools/mke2fs* platform-tools/e2fsdroid /usr/local/bin`
 
 ### setup udev rules
-On host Silverblue (i.e. outside the toolbox) we setup the udev rules, a one time setup but may have to be updated occasionally
+On the host (i.e. outside the toolbox) we need to setup the udev rules and service. 
 
 `git clone https://github.com/M0Rf30/android-udev-rules.git`
 
@@ -48,7 +48,7 @@ On host Silverblue (i.e. outside the toolbox) we setup the udev rules, a one tim
 
 ### ADB
 
-adb works with the phone's OS or recovery, fastboot works with the phone's bootloader. No sudo required!
+ADB works with the phone's OS or recovery, fastboot works with the phone's bootloader. No sudo required! And don't forget to connect a USB cable to the phone.
 
 `toolbox enter android`
 
