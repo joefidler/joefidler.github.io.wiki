@@ -46,21 +46,32 @@ On the host (i.e. outside the toolbox) we need to setup the udev rules and servi
 
 `sudo systemctl restart systemd-udevd.service`
 
-### ADB
+Finally in the toolbox : `adb kill-server`  (opional -to reset things a bit)
 
-ADB works with the phone's OS or recovery, fastboot works with the phone's bootloader. No sudo required! And don't forget to connect a USB cable to the phone.
+### ADB & Fastboot
+
+Plug-in a USB cable.
+
+- ADB: On the phone boot system or recovery. If connecting to the system make sure to enable USB debugging in the [developer options.](https://wiki.lineageos.org/adb_fastboot_guide.html#setting-up-adb).
+
+ On the computer: 
 
 `toolbox enter android`
 
-`adb kill-server`  (to reset things a bit)
+`adb devices`    (try things out - make sure that you authorize ADB on your phone when it asks)
 
-`adb devices`    (try things out - make sure that you grant ADB permission on your phone when it asks)
+- Fastboot: boot the phone's bootloader. 
+
+On the computer:
+
+`toolbox enter android`
+
+`fastboot devices`
+
+- more commands and info on using adb & fastboot here : https://wiki.lineageos.org/adb_fastboot_guide.html
 
 ### More information:
 
 https://discussion.fedoraproject.org/t/how-to-use-adb-android-debugging-bridge-on-silverblue/2475
 
 https://github.com/M0Rf30/android-udev-rules#installation
-
-https://wiki.lineageos.org/adb_fastboot_guide.html#setting-up-adb
-
