@@ -1,7 +1,7 @@
 # Using Android tools (ADB, Fastboot) on Silverblue
 
 ### Create a toolbox and install the Android package
-Create a toolbox, which we can call android, and then install the android tools into it
+Create a toolbox, which we can call android, and then install the android-tools package into it
 
 `toolbox create --container android  ` 
 
