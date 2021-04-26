@@ -36,23 +36,22 @@ Confirm the install with
 
 `aws --version`
 
-Configure AWS as as the root user as it will be running the script and will need the AWS credentials.
+Configure AWS as as the root user as it will be running the script and will need the AWS credentials. You can get your hosted zone id (which you will need next) and AWS location from: https://console.aws.amazon.com/route53/v2/hostedzones#
 
- `sudo aws configure`
+
+`sudo aws configure`
 	
 
 when prompted enter the access key and secret key for route53-updater
-your location, for example: us-west-1    	- your AWS location
-for the rest use the defaults
+your location, for example: us-west-1    	
+use the defaults for remaining questions
 
 
 
 - download the DNS script update_dns.sh from 
 https://gist.github.com/anthonyheddings/f22967967bbf524ed510c356678b2651
 
-We now have to edit it with our AWS details. You can get your hosted the hosted zone id and location from: https://console.aws.amazon.com/route53/v2/hostedzones#
-
-In addition to the normal config, I change the AWS2 command to AWS and added some exit 0's to get the systemd side of things to work smoothly.
+- We now have to edit the script to include our AWS details.  In addition to the normal config, I change the AWS2 command to AWS and added some exit 0's to get the systemd side of things to work smoothly.
 
 
 `nano update_dns.sh`
