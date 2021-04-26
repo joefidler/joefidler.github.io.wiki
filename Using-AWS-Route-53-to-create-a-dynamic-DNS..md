@@ -23,13 +23,13 @@ This expands an idea from Cloudsavvyit -  https://www.cloudsavvyit.com/3103/how-
 
 The DNS script uses the jq package. I am doing this on Fedora Silverblue, use whatever is your regular package installer.
 
-	`sudo rpm-ostree install unzip jq`       
+`sudo rpm-ostree install unzip jq`       
 	
-	`curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
+`curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
 
-	`unzip awscliv2.zip`
+`unzip awscliv2.zip`
 
-        `sudo ./aws/install `      
+`sudo ./aws/install `      
 
         
 Confirm the install with
