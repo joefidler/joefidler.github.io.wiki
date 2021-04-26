@@ -107,7 +107,7 @@ add a couple of exit 0 's
 
 `sudo mv update_dns.sh /usr/local/bin/`
 
-`sudo chmod +x /usr/local/bin/update_dns.sh`
+`sudo chmod 0755 /usr/local/bin/update_dns.sh`
 
 
 - test the script is working
@@ -137,8 +137,6 @@ Type=oneshot
 ExecStart=/bin/bash /usr/local/bin/update_dns.sh
 
 ```
-
-`sudo chmod 0755 /usr/local/bin/update_dns.sh`
 
 
 
