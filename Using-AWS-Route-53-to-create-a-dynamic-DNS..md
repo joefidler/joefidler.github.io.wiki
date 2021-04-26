@@ -36,7 +36,7 @@ Confirm the install with
 
 `aws --version`
 
-Configure AWS as as the root user as it will be running the script and will need the AWS credentials. You can get your hosted zone id (which you will need next) and AWS location from: https://console.aws.amazon.com/route53/v2/hostedzones#
+Configure AWS for the root user (hence we sudo) as root will be running the script and will need access to the AWS credentials. You can get your hosted zone id (which you will need next) and AWS location from: https://console.aws.amazon.com/route53/v2/hostedzones#
 
 
 `sudo aws configure`
