@@ -19,43 +19,43 @@ This expands an idea from Cloudsavvyit -  https://www.cloudsavvyit.com/3103/how-
 	secret key = longerrandomstringstuffhere
 ```
 
-- install AWS cli and configure the IAM access keys:
-ref: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-linux.html#cliv2-linux-install
+- Install AWS command-line client and configure it with the IAM access keys. Download the client from here: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-linux.html#cliv2-linux-install
 
-	`sudo rpm-ostree install unzip jq`       - I am doing this on Fedora Silverblue, use whatever is your regular package installer 
+The DNS script uses the jq package. I am doing this on Fedora Silverblue, use whatever is your regular package installer.
+
+	`sudo rpm-ostree install unzip jq`       
 	
 	`curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
 
 	`unzip awscliv2.zip`
 
-	`sudo ./aws/install `      
+        `sudo ./aws/install `      
 
         
 Confirm the install with
 
-`	aws --version`
+       `aws --version`
 
 Configure AWS as as the root user as it will be running the script and will need the AWS credentials.
 
-	`sudo aws configure`
+ 	`sudo aws configure`
 	
-```
+
 	when prompted enter the access key and secret key for route53-updater
 	your location, for example: us-west-1    	- your AWS location
 	for the rest use the defaults
-```
 
 
-- download the script update_dns.sh from https://gist.github.com/anthonyheddings/f22967967bbf524ed510c356678b2651
 
-We now have to edit it with our details
+- download the DNS script update_dns.sh from 
+https://gist.github.com/anthonyheddings/f22967967bbf524ed510c356678b2651
 
-You can get your hosted the hosted zone id and location from: https://console.aws.amazon.com/route53/v2/hostedzones#
+We now have to edit it with our AWS details. You can get your hosted the hosted zone id and location from: https://console.aws.amazon.com/route53/v2/hostedzones#
 
 In addition to the normal config, I change the AWS2 command to AWS and added some exit 0's to get the systemd side of things to work smoothly.
 
 
-`nano update_dns.sh`
+       `nano update_dns.sh`
 
 edit the following:
 
@@ -127,7 +127,7 @@ Your IP address record for your.domain_name.com in Route53 should now be correct
 
 If the script is working we can create a systemd service and a timer that will routinely trigger it.
 
-We create a unit file for the service 
+We create a unit file for the service.
 
 `sudo nano  /etc/systemd/system/dns-updater.service`
 
