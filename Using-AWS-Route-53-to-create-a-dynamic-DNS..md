@@ -34,16 +34,16 @@ The DNS script uses the jq package. I am doing this on Fedora Silverblue, use wh
         
 Confirm the install with
 
-       `aws --version`
+`aws --version`
 
 Configure AWS as as the root user as it will be running the script and will need the AWS credentials.
 
- 	`sudo aws configure`
+ `sudo aws configure`
 	
 
-	when prompted enter the access key and secret key for route53-updater
-	your location, for example: us-west-1    	- your AWS location
-	for the rest use the defaults
+when prompted enter the access key and secret key for route53-updater
+your location, for example: us-west-1    	- your AWS location
+for the rest use the defaults
 
 
 
