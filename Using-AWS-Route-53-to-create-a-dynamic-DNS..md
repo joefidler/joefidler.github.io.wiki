@@ -6,8 +6,8 @@ This expands an idea from Cloudsavvyit -  https://www.cloudsavvyit.com/3103/how-
 ```
 	Record Name: your.domain_name.com
 	Type: A
-	Routing Policy: A
-	Route Traffic:  an IP address, for example 255.255.255.255 which is deliberately wrong, and will be corrected by the script.
+	Routing Policy: Simple
+	Value/Route Traffic:  an IP address, for example 255.255.255.255 which is deliberately wrong, and will be corrected by the script.
 ```
 
 - Optionally, for a bit of extra security, create an [AWS IAM](https://aws.amazon.com/iam/) ID dedicated for the script. I have called this ID "route53-updater" and restricted its permissions to Route 53 use.
