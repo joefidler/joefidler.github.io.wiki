@@ -42,16 +42,14 @@ Configure AWS for the root user (hence we sudo) as root will be running the scri
 `sudo aws configure`
 	
 
-when prompted enter the access key and secret key for route53-updater
-your location, for example: us-west-1    	
-use the defaults for remaining questions
+When prompted, enter the access key and secret key for the route53-updater ID, your AWS location (for example: us-west-1)  and use the defaults for remaining questions.
 
 
 
-- download the DNS script update_dns.sh from 
+- Download the DNS script (update_dns.sh) from :
 https://gist.github.com/anthonyheddings/f22967967bbf524ed510c356678b2651
 
-- We now have to edit the script to include our AWS details.  In addition to the normal config, I change the AWS2 command to AWS and added some exit 0's to get the systemd side of things to work smoothly.
+- Edit the script to include the AWS credentials.  In addition to the normal config, I changed the "aws2" command to "aws" and added some exit 0's to get the systemd side of things to work smoothly.
 
 
 `nano update_dns.sh`
