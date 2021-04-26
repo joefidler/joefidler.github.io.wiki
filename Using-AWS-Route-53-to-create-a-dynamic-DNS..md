@@ -55,7 +55,7 @@ We now have to edit it with our AWS details. You can get your hosted the hosted 
 In addition to the normal config, I change the AWS2 command to AWS and added some exit 0's to get the systemd side of things to work smoothly.
 
 
-       `nano update_dns.sh`
+`nano update_dns.sh`
 
 edit the following:
 
