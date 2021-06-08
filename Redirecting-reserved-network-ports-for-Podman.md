@@ -1,4 +1,4 @@
-First we have to ask; why do this?? Podman (the primary way to run containers on these platforms) is intended to be mostly run "rootless", without system root privileges like Docker. That gives our system some extra security protection from the container and its activities.However this also means [reserved network ports](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers)  (those 1024) cannot be remapped, as this requires root privileges.
+First we have to ask; why do this?? Podman (the primary way to run containers on these platforms) is intended to be mostly run "rootless", without system root privileges like Docker. That gives our hosts system some extra security isolation from the containers and their activities. However this also means [reserved network ports](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) (those below 1024) cannot be remapped, as this requires root privileges.
 
 For example this fails with a permissions error
 
