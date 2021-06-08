@@ -107,12 +107,9 @@ this gives
 	port=443:proto=tcp:toport=8443:toaddr=
 ```
 
-If good we commit to it
+If good we commit to it, get it running and confirm it starts ok.
 
 	sudo firewall-cmd --runtime-to-permanent
-	
-
-config its running and enabled, stop start just to be sure:
 
         sudo systemctl restart firewalld	
 	
