@@ -54,7 +54,7 @@ Ultimately we still have to provide access to common ports like 80, 443 etc. Eve
 
 	podman pod create --hostname nextcloud_pod  --name nextcloud_pod -p 80:80 -p 443:443
  
-- There are work-arounds. One option is to use your network router to forward the ports. This is not a bad option, if available, and if you need access the server from outside your network - but beware of opening ports on your router if you don't don't understand the risks. Another option is to install a firewall on the server and use it to re-direct ports.
+There are work-arounds. One option is to use your network router to forward the ports. This is not a bad option, if available, and if you need access the server from outside your network - but beware of opening ports on your router if you don't don't understand the risks. Another option is to install a firewall on the server and use it to re-direct ports.
 
 
 ## Configure port forwarding on the network router
@@ -67,7 +67,6 @@ For example if our server's internal network address is 192.1.1.100 we map port 
   	1	http	80	8080	192.1.1.100
   	2	https	443	8443	192.1.1.100
 ```
-	
 
 
 ## Port forwarding using the servers firewall
@@ -81,7 +80,7 @@ The servers own firewall re-directs the reserved ports rather than using the rou
   	2	https	443	443	192.1.1.100
 ```
 
-- Install Firewalld and Nano (sorry VI emacs etc I just gotta have this) if not already in:
+- Install Firewalld if it's not already there:
 
 	rpm-ostree install firewalld
 	
