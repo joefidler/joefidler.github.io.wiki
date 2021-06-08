@@ -15,7 +15,7 @@ server -D
 
 ### Build the site for deployment
 
-* Running Hugo does not remove generated files before building. To do that you can delete public directory before running the Hugo command. If you do not remove these files, you run the risk of the wrong files (e.g., drafts or future posts) being left in the generated site.
+* Running Hugo does not remove generated files before building. To do that you can delete public directory before running the Hugo command. If you do not remove these files, you run the risk of the wrong files (For example drafts or future posts) being left in the generated site.
 
 rm -rf /your-shared-location/site-name/public/*
 
@@ -27,21 +27,20 @@ podman run --rm -it \
 ### Deploy the site to and AWS S3 bucket
 If you are hosting on S3 you can now sync the site to that location. To do this you need to have the AWS command line installed and configured. See below for more info on how to do that.
 
-
 The general format of the sync command is [more info here](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html) :
    
    aws s3 sync <source> <target> [--options] 
 
-I install my AWS CLI into a Toolbox so the format of the command for me is:
+I install my AWS CLI into a Toolbox, so the format of the command for me is:
 
 toolbox run --container aws /usr/bin/aws s3 sync /path-to-my-hugo-directory/public s3://my-s3-storage-name
 
 
-# AWS S3 client setup 
+# AWS S3 command line client setup 
 
-If you are using AWS S3 from a immutable host like Fedora Silverblue or CoreOS a Toolbox is a handy way to install the AWS command line client. 
+If you are using AWS S3 on a immutable host like Fedora Silverblue or CoreOS a Toolbox is a handy way to install the AWS command line client. 
 
-### AWS install using a toolbox 
+### Install AWS into a Toolbox 
   
   toolbox create aws
   
@@ -56,18 +55,22 @@ If you are using AWS S3 from a immutable host like Fedora Silverblue or CoreOS a
   aws --version      confirm install
   
   exit
+
+- to run it
   
   toolbox run --container aws aws --version
+
+- cleanup
   
   rm awscliv2.zip      cleanup
   
   
 ### Config the AWS access credentials
 
-run
+- run
 	aws configure
 
-you will be asked for your:
+- you will be asked for your:
 
 	key id
 	secret key
