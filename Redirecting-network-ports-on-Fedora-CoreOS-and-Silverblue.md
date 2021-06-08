@@ -18,7 +18,7 @@ we the access the server at
 	
 	http://my-server-address:8080
 	
-## Our containers need system access to communicate with each other!
+## But our containers need system access to communicate with each other!
 
 Not having system access also breaks communication between our containers! For example a web application container cannot access a database container without access to the system like it does in Docker.
 
@@ -33,7 +33,7 @@ For example
 	
 fails as the Nextcloud cannot access the database.
 
-- We fix this using Podman pods and place both containers within the same Pod (and same namespace)
+We fix this using Podman pods and place both containers within the same Pod (and same namespace)
 
 For example this runs 
 
