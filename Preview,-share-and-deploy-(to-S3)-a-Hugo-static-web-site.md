@@ -17,7 +17,7 @@ server -D
 
 * Running Hugo does not remove generated files before building. To do that you can delete public directory before running the Hugo command. If you do not remove these files, you run the risk of the wrong files (For example drafts or future posts) being left in the generated site.
 
-   rm -rf /your-shared-location/site-name/public/*
+   `rm -rf /your-shared-location/site-name/public/*`
 
 ```
 podman run --rm -it \
@@ -35,7 +35,7 @@ The general format of the sync command is [more info here](https://docs.aws.amaz
 
 I install my AWS CLI into a Toolbox, so the format of the command for me is:
 
-toolbox run --container aws /usr/bin/aws s3 sync /path-to-my-hugo-directory/public s3://my-s3-storage-name
+`toolbox run --container aws /usr/bin/aws s3 sync /path-to-my-hugo-directory/public s3://my-s3-storage-name`
 
 
 # AWS S3 command line client setup 
@@ -44,33 +44,35 @@ If you are using AWS S3 on a immutable host like Fedora Silverblue or CoreOS a T
 
 ### Install AWS into a Toolbox 
   
-  toolbox create aws
+  `toolbox create aws`
   
-  toolbox enter aws
+  `toolbox enter aws`
   
-  curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"     
+  `curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`     
   
-  unzip awscliv2.zip
+  `unzip awscliv2.zip`
   
-  sudo ./aws/install
+  `sudo ./aws/install`
   
-  aws --version      confirm install
+  `aws --version      confirm install`
   
-  exit
+  `exit`     (exit the Toolbox)
 
 - to run it
   
-  toolbox run --container aws aws --version
+ ` toolbox run --container aws aws --version`
 
 - cleanup
   
-  rm awscliv2.zip      cleanup
+  `rm awscliv2.zip`      cleanup
   
   
-### Config the AWS access credentials
+### Config the AWS S3 credentials
+
+Back in the Toolbox
 
 - run
-	aws configure
+	`aws configure`
 
 - you will be asked for your:
 
@@ -83,18 +85,21 @@ If you are using AWS S3 on a immutable host like Fedora Silverblue or CoreOS a T
 
 
 The following sections are usually required
-	
+
+```
 	[[deployment.targets]]
 	# An arbitrary name for this target.
 	name = "My-blog-name"
+```
 
+```
 
 	# S3; see https://gocloud.dev/howto/blob/#s3
 	# For S3-compatible endpoints, see https://gocloud.dev/howto/blob/#s3-compatible
 	URL = "s3://my-storage-name?region=my-region-name"
-
+```
 
   
 ### Test the AWS config
 
-       aws s3 ls s3://my-storage-name
+       `aws s3 ls s3://my-storage-name`
