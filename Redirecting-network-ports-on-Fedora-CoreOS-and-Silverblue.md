@@ -82,9 +82,9 @@ The servers own firewall re-directs the reserved ports rather than using the rou
 
 - Install Firewalld if it's not already there:
 
-	rpm-ostree install firewalld
+        rpm-ostree install firewalld
 	
-	systemctl reboot
+        systemctl reboot
 	
 - Config the port forwarding on Firewalld
 
