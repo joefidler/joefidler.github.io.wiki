@@ -10,9 +10,9 @@ and this works (but is not recommended)
      
 ## How do you get around this?
 
-- First we map the port to a high number that does not require privilages
+First we map the port to a high number that does not require privilages
 
-	podman run -p 8080:80 some-server
+     podman run -p 8080:80 some-server
 	
 we the access the server at
 	
@@ -48,7 +48,7 @@ For example this runs
 and the Nextcloud container can access the database on the localhost without system access.
 
 
-# But we still need to access the system network ports !!!
+## But we still need to access the system network ports !!!
 
 Ultimately we still have to provide access to common ports like 80, 443 etc. Even if we map our ports and use a Pod we still cannot do this.
 
