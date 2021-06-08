@@ -118,8 +118,8 @@ config its running and enabled, stop start just to be sure:
 	
 	sudo systemctl status firewalld
 	
-- if we need to remove these changes
+- if we need to remove these changes. For example:
 
-       sudo firewall-cmd --remove-forward-port=port=443:proto=tcp:toport=8443           etc
+       sudo firewall-cmd --remove-forward-port=port=443:proto=tcp:toport=8443          
 
 	 
