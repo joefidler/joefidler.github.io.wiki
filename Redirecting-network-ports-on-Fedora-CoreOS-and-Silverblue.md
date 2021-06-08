@@ -48,16 +48,16 @@ For example this runs
 and the Nextcloud container can access the database on the localhost without system access.
 
 
-## But we still need to access the system network ports !!!
+## But we still need to access the reserved network ports !!!
 
 Ultimately we still have to provide access to common ports like 80, 443 etc. Even if we map our ports and use a Pod we still cannot do this.
 
 	podman pod create --hostname nextcloud_pod  --name nextcloud_pod -p 80:80 -p 443:443
  
-- There are two work-arounds. One option is to use your network router to forward the ports. This is not a bad option if available and if you are exposing the ports outside your network - but beware of opening ports on your router if you don't actually need to. Another option is to install a firewall onto the server and use it to re-direct ports.
+- There are work-arounds. One option is to use your network router to forward the ports. This is not a bad option, if available, and if you need access the server from outside your network - but beware of opening ports on your router if you don't don't understand the risks. Another option is to install a firewall on the server and use it to re-direct ports.
 
 
-## Configure port forwarding on router (if available) (works)
+## Configure port forwarding on the network router
 
 The router is setup to translate the ports and forward the requests to our server. 
 
@@ -70,24 +70,24 @@ For example if our server's internal network address is 192.1.1.100 we map port 
 	
 
 
-## Setup port forwarding on the servers firewall
+## Port forwarding using the servers firewall
 
-The firewall map ports 80 -> 8080, 443 -> 8443 rather than the router to do this. We are using [Firewalld](ref for firewalld: https://docs.fedoraproject.org/en-US/quick-docs/firewalld/) in this example 
+The servers own firewall re-directs the reserved ports rather than using the router to do this. We are using [Firewalld](ref for firewalld: https://docs.fedoraproject.org/en-US/quick-docs/firewalld/) in this example. 
 
-- If traffic is coming from outside our network, ensure the ports are open on router and forwarding traffic to the server.
+- First if traffic is coming from outside our network, ensure the required ports are open on router and forwarding traffic to our server.
 
 ```
 	1	http	80	80	192.1.1.100
   	2	https	443	443	192.1.1.100
 ```
 
-- Install Firewalld and Nano if not already in:
+- Install Firewalld and Nano (sorry VI emacs etc I just gotta have this) if not already in:
 
 	rpm-ostree install firewalld
 	
 	systemctl reboot
 	
-- config the port forwarding on Firewalld
+- Config the port forwarding on Firewalld
 
 Ports are forwarded locally on same host. If a different host is required use toport=port-number:toaddr=IP
 
