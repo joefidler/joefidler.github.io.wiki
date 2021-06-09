@@ -20,7 +20,7 @@ we the access the server at
 	
 ## But our containers need system access to communicate with each other!
 
-Not having system access also breaks communication between our containers! For example a web application container cannot access a database container without access to the system like it does in Docker.
+Not having system access also breaks communication between containers running on the same host! For example a web application container cannot access a database container without access to the system like it does in Docker.
 
 For example
 
