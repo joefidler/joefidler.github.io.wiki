@@ -1,10 +1,17 @@
 First we have to ask; why do this?? Podman is intended to be mostly run "rootless", without the system root privileges that Docker uses. That gives our hosts system some extra security isolation from the containers and their activities. However this also means [reserved network ports](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) (those below 1024) cannot be remapped, as this requires root privileges.
 
-For example this fails with a permissions error
+For example 
 
      podman run -p 80:80  some-server
 
-and this works (but is not recommended)
+gives permissions error like
+
+```
+     Error: rootlessport cannot expose privileged port 80
+     bind: permission denied
+```
+
+this works (but is not recommended)
 
      sudo podman run -p 80:80 some-server
      
