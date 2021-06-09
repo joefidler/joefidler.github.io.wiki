@@ -87,11 +87,12 @@ podman run \
 	
 - update the Nextcloud container
 
-`$ podman pull nextcloud`     (defaults to latest container image)
-`$ podman ps`     (confirm container names- I have assumed the names we used before)
-`$ podman stop nextcloud`
-`$ podman rm nextcloud`      (scary but container not data)
-`$ podman run   nextcloud container` - see above command above 
-`$ podman ps`  (confirm we are running again)     
-
+```
+$ podman pull nextcloud     (defaults to latest container image)
+$ podman ps     (confirm container names- I have assumed the names we used before)
+$ podman stop nextcloud     (stop the container)
+$ podman rm nextcloud      (scary but it's the container not the data)
+$ podman run   nextcloud container` - see above command above 
+$ podman ps  (confirm we are running again)     
+```
 
