@@ -67,15 +67,17 @@ You are now ready to setup user accounts, apps and remote connect devices. Have 
 
 Nextcloud needs a bit of regular maintenance and uses a background job for that. We can setup a containerized cron job to help it. After installing this cron-job make sure to tell Nextcloud to use it via Settings - Administration - Basic Settings, and select Cron for Background Jobs.
 
+```
 podman run \
 -d --restart=always --pod=nextcloud_pod \
 -v html:/var/www/html:z \
 --entrypoint=/cron.sh \
 --name=nextcloud_pod-cron docker.io/library/nextcloud
-	
+```
+
 ### Going forward
 
-- You can start Nextcloud again later using the pod command
+- You can start (or stop) Nextcloud using the pod command
 
 `podman pod start nextcloud_pod`
 
@@ -85,11 +87,11 @@ podman run \
 	
 - update the Nextcloud container
 
-         `$ podman pull nextcloud`     (defaults to latest container image)
-	 `$ podman ps`     (confirm container names- I have assumed the names we used before)
-	 `$ podman stop nextcloud`
-         `$ podman rm nextcloud`      (scary but container not data)
-         `$ podman run   nextcloud container` - see above command above 
-         `$ podman ps`  (confirm we are running again)     
+`$ podman pull nextcloud`     (defaults to latest container image)
+`$ podman ps`     (confirm container names- I have assumed the names we used before)
+`$ podman stop nextcloud`
+`$ podman rm nextcloud`      (scary but container not data)
+`$ podman run   nextcloud container` - see above command above 
+`$ podman ps`  (confirm we are running again)     
 
 
