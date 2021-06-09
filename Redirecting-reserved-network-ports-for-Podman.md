@@ -11,7 +11,7 @@ gives permissions error like
      bind: permission denied
 ```
 
-this works (but is not recommended)
+this works (but is not recommended and kinda defeats one of the reasons we use Podman)
 
      sudo podman run -p 80:80 some-server
      
