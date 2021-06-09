@@ -47,9 +47,9 @@ For example this runs
 ```
 	podman pod create -name podly-mc-pod  -p 8080:8080
 	
-	podman run --pod podly-mc-pod  docker.io/library/mariadb:latest
+	podman run --pod podly-mc-pod  mariadb
 
-	podman run --pod podly-mc-pod  -e MYSQL_HOST="127.0.0.1"  docker.io/library/nextcloud:fpm-alpine
+	podman run --pod podly-mc-pod  -e MYSQL_HOST="127.0.0.1"  nextcloud:fpm-alpine
 ```
 
 and the Nextcloud container can access the database on the localhost without system access.
