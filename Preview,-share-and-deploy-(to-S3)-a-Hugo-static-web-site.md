@@ -26,7 +26,7 @@ podman run --rm -it \
  klakegg/hugo 
 ```
 
-### Deploy the site to and AWS S3 bucket
+### Deploy to the AWS S3 bucket
 If you are hosting on S3 you can now sync the site to that location. To do this you need to have the AWS command line installed and configured. See below for more info on how to configure that.
 
 The general format of the sync command is:        `aws s3 sync <source> <target> [--options] `
