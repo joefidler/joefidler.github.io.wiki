@@ -55,7 +55,7 @@ For example this runs
 and the Nextcloud container can access the database on the localhost without system access.
 
 
-## But we still need to access the reserved network ports !!!
+## But we need to access the reserved network ports!!!
 
 Ultimately we still have to provide access to common ports like 80, 443 etc. Even if we map our ports and use a Pod we still cannot do this.
 
@@ -64,7 +64,7 @@ Ultimately we still have to provide access to common ports like 80, 443 etc. Eve
 There are work-arounds. One option is to use your network router to forward the ports. This is not a bad option, if available, and if you need access the server from outside your network - but beware of opening ports on your router if you don't don't understand the risks. Another option is to install a firewall on the server and use it to re-direct ports.
 
 
-## Configure port forwarding on the network router
+## Option 1: Configure port forwarding on the network router
 
 The router is setup to translate the ports and forward the requests to our server. 
 
@@ -76,7 +76,7 @@ For example if our server's internal network address is 192.1.1.100 we map port 
 ```
 
 
-## Port forwarding using the servers firewall
+## option 2: Port forwarding using the servers firewall
 
 The servers own firewall re-directs the reserved ports rather than using the router to do this. We are using [Firewalld](ref for firewalld: https://docs.fedoraproject.org/en-US/quick-docs/firewalld/) in this example. 
 
