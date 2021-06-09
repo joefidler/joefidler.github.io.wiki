@@ -11,7 +11,7 @@ port=80:proto=tcp:toport=8000:toaddr=
 ```
 
 
-### Create a pod for Nextcloud and it's database
+### Create a pod for Nextcloud and the database
 
 `podman pod create --hostname nextcloud_pod  --name nextcloud_pod -p 8000:80`
 	
