@@ -1,4 +1,4 @@
-Run a containerzsed [Hugo](https://gohugo.io/) server to share development resources and preview the site. A shared (probably server based) location is used access the Hugo site directory and to to run a containerized version of Hugo using Podman. You will need create a shared location for the Hugo site source directory (the one that contains the confg.toml file), before proceeding. The site is the (optionally) deployed to an AWS S3 bucket.
+Run a containerized [Hugo](https://gohugo.io/) static web site builder to share development resources and preview the site. A shared (normally server based) location is used access the Hugo site directory and to to run a containerized version of Hugo using Podman. You will need to create the shared location for the Hugo source directory (the one that contains the confg.toml file), before proceeding. The site is the (optionally) deployed to an AWS S3 bucket.
 
 ### Run the Hugo server to preview the site - including drafts
 ```
@@ -10,14 +10,14 @@ server -D
 ```  
 * You should now be able to see the site at: 
 
- http://your-server-address:1313
+     http://your-server-address:1313
 
 
 ### Build the site for deployment
 
-* Running Hugo does not remove generated files before building. To do that you can delete public directory before running the Hugo command. If you do not remove these files, you run the risk of the wrong files (For example drafts or future posts) being left in the generated site.
+Building the Hugo site does not remove files which can leave residuals. To remove them we you can delete public directory before running the Hugo command. If you do not remove these files, you run the risk of the wrong files (For example drafts or future posts) being left in the generated site.
 
-   `rm -rf /your-shared-location/site-name/public/*`
+`rm -rf /your-shared-location/site-name/public/*`
 
 ```
 podman run --rm -it \
@@ -27,7 +27,7 @@ podman run --rm -it \
 ```
 
 ### Deploy the site to and AWS S3 bucket
-If you are hosting on S3 you can now sync the site to that location. To do this you need to have the AWS command line installed and configured. See below for more info on how to do that.
+If you are hosting on S3 you can now sync the site to that location. To do this you need to have the AWS command line installed and configured. See below for more info on how to configure that.
 
 The general format of the sync command is [more info here](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html) :
    
@@ -76,13 +76,14 @@ Back in the Toolbox
 
 - you will be asked for your:
 
+```
 	key id
 	secret key
 	region 
 	format = json
+```
 
-### Confirm that the Hugo deplyment section of the hugo bucket in the config.toml in the blog folder
-
+### Configure the deployment section is configured in Hugo's config.toml
 
 The following sections are usually required
 
