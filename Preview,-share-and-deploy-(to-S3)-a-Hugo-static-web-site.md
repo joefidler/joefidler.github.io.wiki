@@ -10,7 +10,7 @@ server -D
 ```  
 * You should now be able to see the site at: 
 
-     http://your-server-address:1313
+      http://your-server-address:1313
 
 
 ### Build the site for deployment
@@ -29,9 +29,8 @@ podman run --rm -it \
 ### Deploy the site to and AWS S3 bucket
 If you are hosting on S3 you can now sync the site to that location. To do this you need to have the AWS command line installed and configured. See below for more info on how to configure that.
 
-The general format of the sync command is [more info here](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html) :
-   
-   aws s3 sync <source> <target> [--options] 
+The general format of the sync command is:        `aws s3 sync <source> <target> [--options] `
+For more info on the command see [here](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html) 
 
 I install my AWS CLI into a Toolbox, so the format of the command for me is:
 
