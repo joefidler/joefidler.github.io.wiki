@@ -25,9 +25,9 @@ Not having system access also breaks communication between our containers! For e
 For example
 
 ```
-	podman run  docker.io/library/mariadb:latest
+	podman run  mariadb
 
-	podman run -e MYSQL_HOST="127.0.0.1"  docker.io/library/nextcloud:fpm-alpine
+	podman run -e MYSQL_HOST="127.0.0.1" nextcloud:fpm-alpine
 ```
 
 	
