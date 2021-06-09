@@ -45,7 +45,7 @@ We fix this using Podman pods and place both containers within the same Pod (and
 For example this runs 
 
 ```
-	podman pod create -name podly-mc-pod  -p 8080:8080
+	podman pod create -name podly-mc-pod  -p 8080:80
 	
 	podman run --pod podly-mc-pod  mariadb
 
