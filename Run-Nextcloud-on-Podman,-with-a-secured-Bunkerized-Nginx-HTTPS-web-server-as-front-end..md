@@ -217,8 +217,11 @@ bunkerity/bunkerized-nginx:1.2.4
 Now we wait for the webserver to start, this may take minutes as it has to get certificates from Let's Encrypt and download security data. Afterwards that you should be able to browse to the initial Nextcloud admin setup page. If things take too long to start a re-start of the nextcloud_pod may be necessary to kick things off. 
 
 
-'podman pod restart nextcloud_pod'
+`podman pod restart nextcloud_pod`
 
+If you cannot access the Nextcloud it's probably the Nginx server denying access, and podman logs will be your (possibly unwanted) friend.
+
+`podman logs nginx-bunkerized`
 
 
 
