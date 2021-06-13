@@ -118,7 +118,7 @@ location / {
 I called mine "nextcloud_pod". 
 
 
-	`podman pod create --hostname nextcloud_pod  --name nextcloud_pod -p 8080:8080 -p 8443:8443`
+`podman pod create --hostname nextcloud_pod  --name nextcloud_pod -p 8080:8080 -p 8443:8443`
 		
 
 ### Create the Mariadb database
