@@ -1,4 +1,4 @@
-This setups up uses Podman to run a containerized Nextcloud with a secured "[Bunkerized](https://github.com/bunkerity/bunkerized-nginx)"  version of the Nginx webserver in front. I have tested this against Bunkerity Nginx version 1.2.4. Due to changes in that project, does not work against later versions ( still working on that).
+This setup up uses Podman to run a containerized Nextcloud with a secured "[Bunkerized](https://github.com/bunkerity/bunkerized-nginx)"  version of the Nginx webserver in front. I have tested this against Bunkerity Nginx version 1.2.4. Due to changes in that project this setup does not work against later versions (still working on that).
 
 I have relied heavily on several sources to get this working - as well as a lot debugging and log files:
 
