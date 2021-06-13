@@ -26,11 +26,11 @@ The following ports need to be opened in the firewall and redirected to this ser
 	
 
 where:
-	
+```	
  db       will host the database
  nginx    contains the custom nginx conf files and encryption certificates
  html     will host the Nextcloud content and be the nginx webroot
-
+```
    
 ### Set directory permissions for SSL certificate storage  	
 
