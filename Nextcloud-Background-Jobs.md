@@ -25,7 +25,7 @@ podman run \
 cron.sh basically creates a cron job for Nextcloud's chron.php
 
 ```
-$ podman logs c1d9546505b8
+$ podman logs nextcloud_pod-cron
 crond: crond (busybox 1.32.1) started, log level 0
 crond: user:www-data entry:*/5 * * * * php -f /var/www/html/cron.php
 100001000010000100001000010000100001000010000100001000010000
