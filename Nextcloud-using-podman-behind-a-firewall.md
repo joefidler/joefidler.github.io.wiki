@@ -59,21 +59,10 @@ docker.io/library/nextcloud:latest
 
 First start can take a few moments to get done. Your Nextcloud logs should show that it's "ready for connections" when it's ready.	  
 
-Browse to `http://your-server-ip-address'    and you should see a page to setup the admin login.
+In a browser - `http://your-server-ip-address`  - and you should see a page to setup the admin login.
 
 You are now ready to setup user accounts, apps and remote connect devices. Have fun !
 
-### Nextcloud Background Jobs
-
-Nextcloud needs a bit of regular maintenance and uses a background job for that. We can setup a containerized cron job to help it. After installing this cron-job make sure to tell Nextcloud to use it via Settings - Administration - Basic Settings, and select Cron for Background Jobs.
-
-```
-podman run \
--d --restart=always --pod=nextcloud_pod \
--v html:/var/www/html:z \
---entrypoint=/cron.sh \
---name=nextcloud_pod-cron docker.io/library/nextcloud
-```
 
 ### Going forward
 
