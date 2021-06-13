@@ -29,7 +29,7 @@ where:
 ```	
  db       will host the database
  nginx    contains the custom nginx conf files and encryption certificates
- html     will host the Nextcloud content and be the nginx webroot
+ html     will host the Nextcloud content and be the webroot
 ```
    
 ### Set directory permissions for SSL certificate storage  	
