@@ -2,9 +2,9 @@ This setup up uses Podman to run a containerized Nextcloud with a secured "[Bunk
 
 I have relied heavily on several sources to get this working - as well as a lot debugging and log files:
 
-http://docs.podman.io/en/latest/Commands.html
-https://github.com/bunkerity/bunkerized-nginx/tree/master/examples/nextcloud
-https://www.underkube.com/posts/2021-01-28-nextcloud-podman-rootless-systemd-part-i-introduction/
+- https://github.com/bunkerity/bunkerized-nginx/tree/master/examples/nextcloud
+- http://docs.podman.io/en/latest/Commands.html
+- https://www.underkube.com/posts/2021-01-28-nextcloud-podman-rootless-systemd-part-i-introduction/
 
 
 ### Network Ports
