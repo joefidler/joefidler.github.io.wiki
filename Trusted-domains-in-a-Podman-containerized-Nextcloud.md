@@ -3,9 +3,11 @@ To set trusted domains we start a shell inside the running Nextcloud container. 
 
 	`podman exec -it -u www-data nextcloud /bin/sh`
 	
-	to check we are now inside the container
+To check we are now inside the Nextcloud container
 	
-	`whoami`      should return   `www-data`
+`whoami`      
+
+should return   `www-data`
 	
 We can now set the domains to trust using Nextclouds occ command line interface. This technique can also be handy if you need to use othe occ commands.
 
