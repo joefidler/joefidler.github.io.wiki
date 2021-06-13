@@ -9,7 +9,7 @@ https://www.underkube.com/posts/2021-01-28-nextcloud-podman-rootless-systemd-par
 
 ### Network Ports
 
-Ensure ports open on router and firewall and forwarding. See [here](https://github.com/joefidler/joefidler.github.io/wiki/Redirecting-reserved-network-ports-for-Podman) for more details on how to do this.
+Ensure ports open on router and firewall and forwarding. See my post [here](https://github.com/joefidler/joefidler.github.io/wiki/Redirecting-reserved-network-ports-for-Podman) for more details on how to do this.
 
 The following ports need to be forwarded and redirected to this server:
 
@@ -19,7 +19,7 @@ The following ports need to be forwarded and redirected to this server:
 ```
 
 
-## Create storage volumes
+### Create storage volumes
 
 ```
 	mkdir -p ~/containers/nextcloud/{db,nginx,html}
@@ -32,6 +32,7 @@ The following ports need to be forwarded and redirected to this server:
 	db       will host the database
     	nginx    contains the custom nginx.conf file
     	html     will host the Nextcloud content and be the nginx webroot
+
    
 ### Set directory permissions for SSL certificate storage  	
 
@@ -124,7 +125,8 @@ I called mine "nextcloud_pod".
 
 ### Create the Mariadb database
 
-'podman pull docker.io/library/mariadb:latest'
+`podman pull docker.io/library/mariadb:latest`
+
 
 ```
 podman run --name mariadb \
