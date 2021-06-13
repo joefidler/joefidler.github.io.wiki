@@ -212,7 +212,7 @@ bunkerity/bunkerized-nginx:1.2.4
 
 ### Access the Nextcloud Admin setup
 
-Now we wait for the webserver to start, which may take minutes as it has to get certificates from Let's Encrypt and download the security data. After the your should be able to browse to the initial Nextcloud admin setup page. If things take too long to start a reboot may be necessary. 
+Now we wait for the webserver to start, this may take minutes as it has to get certificates from Let's Encrypt and download security data. Afterwards that you should be able to browse to the initial Nextcloud admin setup page. If things take too long to start a re-start of the nextcloud_pod may be necessary to kick things off. 
 
 `https://your.domain.name`
 
