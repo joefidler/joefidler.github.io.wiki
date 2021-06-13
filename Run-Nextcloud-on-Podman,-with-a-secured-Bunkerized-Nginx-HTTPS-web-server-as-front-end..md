@@ -9,9 +9,7 @@ https://www.underkube.com/posts/2021-01-28-nextcloud-podman-rootless-systemd-par
 
 ### Network Ports
 
-Ensure ports open on router and firewall and forwarding. See my post [here](https://github.com/joefidler/joefidler.github.io/wiki/Redirecting-reserved-network-ports-for-Podman) for more details on how to do this.
-
-The following ports need to be opened and redirected to this server:
+The following ports need to be opened in the firewall and redirected to this server. See my post [here](https://github.com/joefidler/joefidler.github.io/wiki/Redirecting-reserved-network-ports-for-Podman) for suggestions on on how to do this.
 
 ```
 	80	->   8080	
