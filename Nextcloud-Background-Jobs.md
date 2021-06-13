@@ -2,13 +2,13 @@ Nextcloud needs a bit of regular maintenance and uses a background job for that.
 
 See here for more info on background jobs: https://docs.nextcloud.com/server/20/admin_manual/configuration_server/background_jobs_configuration.html#cron
 
-### External storages
-Nextcloud relies on background jobs to sync up [external storages](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/external_storage_configuration_gui.html) (DropBox, OneDrive, Google Drive) - quoting the manual "*Especially when using the Activity App or external storages, where new files are added, updated or deleted one of the two methods below should be preferred.*"
+### External storage
+Nextcloud relies on background jobs to sync up [external storages](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/external_storage_configuration_gui.html) (DropBox, S3, OneDrive, Google Drive) - quoting the manual "*Especially when using the Activity App or external storages, where new files are added, updated or deleted one of the two methods below should be preferred.*"
 
 ### Creating the cron-job 
-The cron-job executes an already existing cron.sh script provided in the Nextcloud container. We create a container within the nextcloud_pod pod and Nextcloud then starts the job when it needs it.
+The cron-job executes an already existing cron.sh script provided in the Nextcloud container. We create a container within the Nextcloud pod and Nextcloud then starts the job when it needs it.
 
-In the command we overwrite the default ENTRYPOINT of the image in this case to run cron.sh.                
+In the command we overwrite the default ENTRYPOINT of the image, in this case to run our cron.sh.                
 
 
 `podman pull docker.io/library/nextcloud:fpm-alpine`
