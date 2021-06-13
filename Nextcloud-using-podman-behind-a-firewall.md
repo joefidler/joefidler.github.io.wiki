@@ -74,14 +74,14 @@ You are now ready to setup user accounts, apps and remote connect devices. Have 
 
 `http://your-server-ip/settings/admin/serverinfo`
 	
-- update the Nextcloud container
+- Updating the Nextcloud version. When running in a container updates are normally done by updating the container image.  
 
 ```
 $ podman pull nextcloud     (defaults to latest container image)
-$ podman ps     (confirm container names- I have assumed the names we used before)
+$ podman ps                 (confirm container names- I have assumed the names we used before)
 $ podman stop nextcloud     (stop the container)
-$ podman rm nextcloud      (scary but it's the container not the data)
-$ podman run   nextcloud container - see above command above 
-$ podman ps  (confirm we are running again)     
+$ podman rm nextcloud       (scary but it's the container not the data)
+$ podman run   nextcloud  - use the full command above to create the new instance
+$ podman ps                 (confirm we are running again)     
 ```
 
