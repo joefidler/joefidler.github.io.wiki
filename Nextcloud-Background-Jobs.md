@@ -15,9 +15,10 @@ The cron-job executes an already existing cron.sh script provided in the Nextclo
 ```
 podman run \
 -d --restart=always --pod=nextcloud_pod \
--v /var/home/core/containers/nextcloud/html:/var/www/html:z \
+-v ~/containers/nextcloud/html:/var/www/html:z \
 --entrypoint=/cron.sh \
---name=nextcloud_pod-cron docker.io/library/nextcloud:fpm-alpine
+--name=nextcloud_pod-cron \ 
+docker.io/library/nextcloud:fpm-alpine
 ```
 	  
 ### What does this do?
