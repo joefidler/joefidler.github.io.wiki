@@ -1,0 +1,221 @@
+This setups up uses Podman to run a containerized Nextcloud with a secured "[Bunkerized](https://github.com/bunkerity/bunkerized-nginx)"  version of the Nginx webserver in front. I have tested this against Bunkerity Nginx version 1.2.4. Due to changes in that project, does not work against later versions ( still working on that).
+
+I have relied heavily on several sources to get this working - as well as a lot debugging and log files:
+
+http://docs.podman.io/en/latest/Commands.html
+https://github.com/bunkerity/bunkerized-nginx/tree/master/examples/nextcloud
+https://www.underkube.com/posts/2021-01-28-nextcloud-podman-rootless-systemd-part-i-introduction/
+
+
+### Network Ports
+
+Ensure ports open on router and firewall and forwarding. See [here](https://github.com/joefidler/joefidler.github.io/wiki/Redirecting-reserved-network-ports-for-Podman) for more details on how to do this.
+
+The following ports need to be forwarded and redirected to this server:
+
+```
+	1	80	8080	
+  	2	443	8443
+```
+
+
+## Create storage volumes
+
+```
+	mkdir -p ~/containers/nextcloud/{db,nginx,html}
+	mkdir -p ~/containers/nextcloud/nginx/{certs,html,modsec-confs,modsec-crs-confs,server-confs}
+```
+	
+
+	where:
+	
+	db       will host the database
+    	nginx    contains the custom nginx.conf file
+    	html     will host the Nextcloud content and be the nginx webroot
+   
+### Set directory permissions for SSL certificate storage  	
+
+Bunkerized-nginx runs as an unprivileged user with UID/GID 101, therefore we set the rights of ~/containers/nextcloud/certs accordingly. See here for [details](https://github.com/bunkerity/bunkerized-nginx#run-https-server-with-automated-lets-encrypt). So we change the host system permissions so the nginx container user can access the shared files.
+
+`podman unshare chown 101:101 ~/containers/nextcloud/nginx/certs`
+
+    	
+### Create Nginx config files
+
+I use CalDAV and WebDAV remote clients with my Nextcloud, so I had to modify the original bunkerized security settings for Nginx to allow these through. **I am not a security expert** so please use these settings with caution and check with someone who knows what they are doing.
+
+For me a quick way to create these files is to cut/paste into your favorite editor (that's nano for me). 
+
+- nano  ~/containers/nextcloud/nginx/modsec-confs/nextcloud.conf
+
+```
+SecRuleRemoveById 921110
+SecRuleRemoveById 949110
+SecRuleRemoveById 200002
+SecRequestBodyLimit 100000000
+```
+
+- nano  ~/containers/nextcloud/nginx/modsec-crs-confs/nextcloud.conf
+
+```
+SecAction \
+ "id:900130,\
+  phase:1,\
+  nolog,\
+  pass,\
+  t:none,\
+  setvar:tx.crs_exclusions_nextcloud=1"
+
+SecAction \
+ "id:900200,\
+  phase:1,\
+  nolog,\
+  pass,\
+  t:none,\
+  setvar:'tx.allowed_methods=GET HEAD POST PROPFIND DELETE PUT MKCOL MOVE COPY PROPPATCH REPORT OPTIONS'"
+```
+ 
+ 
+-  nano  ~/containers/nextcloud/nginx/server-confs/nextcloud.conf
+
+```
+location ~ \.php(?:$|/) {
+        fastcgi_split_path_info ^(.+?\.php)(/.*)$;
+        set $path_info $fastcgi_path_info;
+
+        try_files $fastcgi_script_name =404;
+
+        include fastcgi.conf;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/$fastcgi_script_name;
+        fastcgi_param PATH_INFO $path_info;
+        fastcgi_param HTTPS on;
+
+        fastcgi_param modHeadersAvailable true;         # Avoid sending the security headers twice
+        fastcgi_param front_controller_active true;     # Enable pretty urls
+        fastcgi_pass nextcloud:9000;
+
+        fastcgi_intercept_errors on;
+        fastcgi_request_buffering off;
+}
+
+location ~ \.(?:css|js|svg|gif)$ {
+        try_files $uri /index.php$request_uri;
+        expires 6M;         # Cache-Control policy borrowed from `.htaccess`
+}
+
+location ~ \.woff2?$ {
+        try_files $uri /index.php$request_uri;
+        expires 7d;         # Cache-Control policy borrowed from `.htaccess`
+}
+
+location / {
+        try_files $uri /index.php$request_uri;
+}
+```
+
+
+### Create the pod
+
+I called mine "nextcloud_pod". 
+
+
+	`podman pod create --hostname nextcloud_pod  --name nextcloud_pod -p 8080:8080 -p 8443:8443`
+		
+
+### Create the Mariadb database
+
+'podman pull docker.io/library/mariadb:latest'
+
+```
+podman run --name mariadb \
+--pod nextcloud_pod \
+-v ~/containers/nextcloud/db:/var/lib/mysql:Z \
+-e MYSQL_USER="nextcloud" \
+-e MYSQL_PASSWORD="sql-password" \
+-e MYSQL_ROOT_PASSWORD="sql-root-password" \
+-e MYSQL_DATABASE="nextcloud" \
+-d --restart=always \
+docker.io/library/mariadb:latest
+```
+
+### Run Nextcloud
+
+`podman pull docker.io/library/nextcloud:fpm-alpine`
+
+
+```
+podman run --name nextcloud \
+--pod nextcloud_pod \
+-v ~/containers/nextcloud/html:/var/www/html:z \
+-d --restart=always \
+-e MYSQL_HOST="127.0.0.1" \
+-e MYSQL_USER="nextcloud" \
+-e MYSQL_PASSWORD="sql-password" \
+-e MYSQL_DATABASE="nextcloud" \
+docker.io/library/nextcloud:fpm-alpine
+```
+
+
+### Check Nextcloud is starting
+
+At this stage you can test Nextcloud, before starting the Nginx server.
+
+`podman logs nextcloud_container_id`
+
+ should show
+ 
+`ready to handle connections`
+	
+
+ 	
+### Start the Nginx webserver
+
+The Bunkerized Nginx server seems very secure and does not rely on Docker sockets (docker.sock) for communication, which are mostly unsupported by Podman. Downsides, it is very complex to configure, seems resource intense and can take a while to start-up.
+
+If you need more info on this approach see https://github.com/bunkerity/bunkerized-nginx and https://github.com/bunkerity/bunkerized-nginx/blob/master/examples/nextcloud/docker-compose.yml
+
+- You will need to own a registered domain name so that the encryption certificates can be issued from Let's Encrypt.
+
+
+`podman pull bunkerity/bunkerized-nginx:1.2.4`
+
+
+```
+podman  run   --name=nginx-bunkerized --pod=nextcloud_pod \
+-d --restart=always \
+-e SERVER_NAME='your.domain.name' \
+-e REDIRECT_HTTP_TO_HTTPS=yes \
+-e AUTO_LETS_ENCRYPT=yes \
+-e DISABLE_DEFAULT_SERVER=yes \
+-e MAX_CLIENT_SIZE=10G \
+-e USE_CLIENT_CACHE=yes \
+-e REMOTE_PHP=nextcloud \
+-e REMOTE_PHP_PATH='/var/www/html' \
+-e LIMIT_REQ_RATE='40r/s'  \
+-e LIMIT_REQ_BURST=60 \
+-e MAX_CLIENT_SIZE=500m \
+-e ALLOWED_METHODS='GET|POST|HEAD|PROPFIND|DELETE|PUT|MKCOL|MOVE|COPY|PROPPATCH|REPORT|OPTIONS' \
+-e WHITELIST_USER_AGENT='gvfs DAVx5' \
+-e X_FRAME_OPTIONS=SAMEORIGIN \
+-e USE_GZIP=yes \
+-e USE_BROTLI=yes \
+-e USE_FAIL2BAN=yes \
+-e FAIL2BAN_STATUS_CODE='400|401|403|405|444' \
+-e FAIL2BAN_IGNOREIP='127.0.0.1/8 192.168.0.0/16 172.16.0.0/12 10.0.0.0/8 10.0.2.100' \
+-v ~/containers/nextcloud/html:/www:ro,z \
+-v ~/containers/nextcloud/nginx/certs:/etc/letsencrypt:Z \
+-v ~/containers/nextcloud/nginx/server-confs:/server-confs:ro,z \
+-v ~/containers/nextcloud/nginx/modsec-crs-confs:/modsec-crs-confs:ro,z \
+-v ~/containers/nextcloud/nginx/modsec-confs:/modsec-confs:ro,z \
+bunkerity/bunkerized-nginx:1.2.4
+```
+
+### Access the Nextcloud Admin setup
+
+Now we wait for the webserver to start, which may take minutes as it has to get certificates from Let's Encrypt and download the security data. After the your should be able to browse to the initial Nextcloud admin setup page. If things take too long to start a reboot may be necessary. 
+
+`https://your.domain.name`
+
+
+
+
