@@ -59,7 +59,7 @@ docker.io/library/nextcloud:latest
 
 First start can take a few moments to get done. Your Nextcloud logs should show that it's "ready for connections" when it's ready.	  
 
-In a browser - `http://your-server-ip-address`  - and you should see a page to setup the admin login.
+In a browser go to  `http://your-server-ip-address`  and you should see a page to setup the admin login.
 
 You are now ready to setup user accounts, apps and remote connect devices. Have fun !
 
