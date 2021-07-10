@@ -9,16 +9,17 @@ I have relied heavily on several sources to get this working - as well as a lot 
 
 ## Changes to previous version
 
-- Add whitelisted Nginx user agents : iOS gvfs DAVx5 Evolution
+- Add more whitelisted Nginx user agents : iOS gvfs DAVx5 Evolution
 - Add REPORT to allowed methods in modsec-crs-confs/nextcloud.conf
 - Set trusted domains for other client types
 	php occ config:system:set trusted_domains 4 --value=10.0.2.100  (internal client mapping for DAV remote clients)
 - added .welknown stuff to the Nginx server conf to allow iOS & Apple Mac clients easier connection.
 - added security these id rules 
-	SecRuleRemoveById 949110
-	SecRuleRemoveById 920420
-	SecRequestBodyLimit 100000000       (see not below)
-
+```
+SecRuleRemoveById 949110
+SecRuleRemoveById 920420
+SecRequestBodyLimit 100000000       (see not below)
+```
 - Nginx Secure Request Body Limit ( SecRequestBodyLimit)
 This effects the Nextcloud file client uploads by limiting the max file size that can be uploaded.
 reference: https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual-(v2.x)#secrequestbodylimit
