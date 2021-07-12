@@ -9,7 +9,7 @@ I have relied heavily on several sources to get this working - as well as a lot 
 
 ## Changes to previous version
 
-- Add more whitelisted Nginx user agents : iOS gvfs DAVx5 Evolution
+- Add more whitelisted Nginx user agents (this list will depend on what you use) : iOS gvfs DAVx5 Evolution
 - Add REPORT to allowed methods in modsec-crs-confs/nextcloud.conf
 - added .welknown stuff to the Nginx server conf to allow iOS & Apple Mac clients easier connection.
 - added security these id rules 
