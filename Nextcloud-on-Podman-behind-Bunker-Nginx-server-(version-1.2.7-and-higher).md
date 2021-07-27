@@ -229,7 +229,7 @@ podman  run   --name=nginx-bunkerized --pod=nextcloud_pod \
 -e X_FRAME_OPTIONS=SAMEORIGIN \
 -e USE_GZIP=yes \
 -e USE_BAD_BEHAVIOR=no \
--e WHITELIST_USER_AGENT='WebDAV gvfs DAVx5 Evolution iOS' \
+-e WHITELIST_USER_AGENT='WebDAV iOS' \
 -v ~/containers/nextcloud/html:/www:ro,z \
 -v ~/containers/nextcloud/nginx/certs:/etc/letsencrypt:Z \
 -v ~/containers/nextcloud/nginx/server-confs:/server-confs:ro,z \
